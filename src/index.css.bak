@@ -1,0 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* backup of original index.css */
+
+/* (See index.css in project root) */

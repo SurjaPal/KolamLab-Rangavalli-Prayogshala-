@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal base to ensure Tailwind builds while we reintroduce custom tokens */
+@layer base {
+  * { @apply box-border; }
+  body { @apply font-sans antialiased; }
+}
+
+/* Theme variables for Kolam colors (used across the app) */
+:root {
+  --background: #FFF9F2;
+  --foreground: #1F2937;
+  --border: #E6E0D6;
+  --card: #FFFFFF;
+  --input: #F5F5F4;
+  --ring: #D6D3D1;
+  --kolam-gold: #D4AF37;
+  --kolam-maroon: #7B1E1E;
+  --kolam-ivory: #F6F0E1;
+}
+
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* Keep other custom styles in backup file: src/index.css.bak */
