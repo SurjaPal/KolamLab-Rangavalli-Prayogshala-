@@ -22,7 +22,7 @@ import kolam8 from "../assets/generated_images/kolam_gallery_8.png";
 export default function Generator() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const [gridSize, setGridSize] = useState([8]);
+  const [gridSize, setGridSize] = useState<number>(8);
   const [symmetry, setSymmetry] = useState("vertical");
   const [showResults, setShowResults] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -167,11 +167,11 @@ export default function Generator() {
                     <div className="space-y-6">
                       <div className="space-y-3">
                         <Label className="text-base font-medium">
-                          Grid Size: {gridSize[0]} × {gridSize[0]}
+                          Grid Size: {gridSize} × {gridSize}
                         </Label>
                         <Slider
                           value={gridSize}
-                          onValueChange={setGridSize}
+                          onChange={(val: number) => setGridSize(val)}
                           min={3}
                           max={20}
                           step={1}
@@ -224,12 +224,12 @@ export default function Generator() {
                       <div className="text-center">
                         <div
                           className="grid gap-2 mx-auto mb-4"
-                          style={{
-                            gridTemplateColumns: `repeat(${gridSize[0]}, 1fr)`,
+                            style={{
+                            gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
                             maxWidth: "300px",
                           }}
-                        >
-                          {Array.from({ length: gridSize[0] * gridSize[0] }).map((_, i) => (
+                          >
+                          {Array.from({ length: gridSize * gridSize }).map((_, i) => (
                             <div
                               key={i}
                               className="w-3 h-3 rounded-full bg-kolam-maroon/40"
@@ -237,7 +237,7 @@ export default function Generator() {
                           ))}
                         </div>
                         <p className="text-sm text-muted-foreground">
-                          Grid Preview ({gridSize[0]}×{gridSize[0]})
+                          Grid Preview ({gridSize}×{gridSize})
                         </p>
                       </div>
                     </div>
