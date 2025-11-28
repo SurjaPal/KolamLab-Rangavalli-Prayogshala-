@@ -10,14 +10,14 @@ import { Label } from "../components/ui/label";
 import { Slider } from "../components/ui/slider";
 import { Upload, Grid3x3, Sparkles } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
-import kolam1 from "../assets/generated_images/kolam_gallery_1.svg";
-import kolam2 from "../assets/generated_images/kolam_gallery_2.svg";
-import kolam3 from "../assets/generated_images/kolam_gallery_3.svg";
-import kolam4 from "../assets/generated_images/kolam_gallery_4.svg";
-import kolam5 from "../assets/generated_images/kolam_gallery_5.svg";
-import kolam6 from "../assets/generated_images/kolam_gallery_6.svg";
-import kolam7 from "../assets/generated_images/kolam_gallery_7.svg";
-import kolam8 from "../assets/generated_images/kolam_gallery_8.svg";
+import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
+import kolam2 from "../assets/generated_images/kolam_gallery_2.png";
+import kolam3 from "../assets/generated_images/kolam_gallery_3.png";
+import kolam4 from "../assets/generated_images/kolam_gallery_4.png";
+import kolam5 from "../assets/generated_images/kolam_gallery_5.png";
+import kolam6 from "../assets/generated_images/kolam_gallery_6.png";
+import kolam7 from "../assets/generated_images/kolam_gallery_7.png";
+import kolam8 from "../assets/generated_images/kolam_gallery_8.png";
 
 export default function Generator() {
   const [, setLocation] = useLocation();
@@ -132,7 +132,10 @@ export default function Generator() {
                               <img
                                 src={kolam}
                                 alt={`Related Kolam ${index + 1}`}
-                                className="w-full h-48 object-cover"
+                                className="object-cover"
+                                width={320}
+                                height={320}
+                                style={{ width: 320, height: 320 }}
                               />
                               <div className="p-2 bg-card text-center">
                                 <p className="text-sm font-medium text-kolam-maroon">

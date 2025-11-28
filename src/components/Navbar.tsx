@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
+import { Button } from "../components/ui/button";
 import { Menu, X, Flower2 } from "lucide-react";
 
 interface NavbarProps {
@@ -21,7 +21,6 @@ export function Navbar({ isAuthenticated, onLogout }: NavbarProps) {
       ]
     : [
         { href: "/", label: "Home" },
-        { href: "/#about", label: "About Kolam" },
         { href: "/create-kolam", label: "Create Kolam" },
       ];
 

@@ -4,15 +4,15 @@ import { SectionHeader } from "../components/SectionHeader";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { Search } from "lucide-react";
-import kolam1 from "../assets/generated_images/kolam_gallery_1.svg";
-import kolam2 from "../assets/generated_images/kolam_gallery_2.svg";
-import kolam3 from "../assets/generated_images/kolam_gallery_3.svg";
-import kolam4 from "../assets/generated_images/kolam_gallery_4.svg";
-import kolam5 from "../assets/generated_images/kolam_gallery_5.svg";
-import kolam6 from "../assets/generated_images/kolam_gallery_6.svg";
-import kolam7 from "../assets/generated_images/kolam_gallery_7.svg";
-import kolam8 from "../assets/generated_images/kolam_gallery_8.svg";
-import kolam9 from "../assets/generated_images/kolam_gallery_9.svg";
+import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
+import kolam2 from "../assets/generated_images/kolam_gallery_2.png";
+import kolam3 from "../assets/generated_images/kolam_gallery_3.png";
+import kolam4 from "../assets/generated_images/kolam_gallery_4.png";
+import kolam5 from "../assets/generated_images/kolam_gallery_5.png";
+import kolam6 from "../assets/generated_images/kolam_gallery_6.png";
+import kolam7 from "../assets/generated_images/kolam_gallery_7.png";
+import kolam8 from "../assets/generated_images/kolam_gallery_8.png";
+import kolam9 from "../assets/generated_images/kolam_gallery_9.png";
 
 export default function Explore() {
   const kolamGallery = [
@@ -96,7 +96,10 @@ export default function Explore() {
                     <img
                       src={kolam.image}
                       alt={kolam.name}
-                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                      className="object-cover group-hover:scale-110 transition-transform duration-300"
+                      width={320}
+                      height={320}
+                      style={{ width: 320, height: 320 }}
                     />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-kolam-maroon/90 via-kolam-maroon/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center p-4">

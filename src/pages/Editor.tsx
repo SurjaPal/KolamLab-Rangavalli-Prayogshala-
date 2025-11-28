@@ -8,7 +8,7 @@ import { Separator } from "../components/ui/separator";
 import { Link } from "wouter";
 import { Paintbrush, Eraser, Undo, RotateCcw, Download, ArrowLeft, FileImage } from "lucide-react";
 import { useToast } from "../hooks/use-toast";
-import kolam1 from "../assets/generated_images/kolam_gallery_1.svg";
+import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
 
 export default function Editor() {
   const { toast } = useToast();
@@ -156,11 +156,13 @@ export default function Editor() {
 
             <div className="lg:col-span-6">
               <Card className="p-6 border-2 border-kolam-gold/50 bg-kolam-ivory/50">
-                <div className="aspect-square bg-background rounded-lg border-4 border-kolam-gold/50 flex items-center justify-center overflow-hidden">
+                <div className="aspect-square bg-background rounded-lg border-4 border-kolam-gold/50 flex items-center justify-center overflow-hidden" style={{ width: 320 }}>
                   <img
                     src={kolam1}
                     alt="Kolam Canvas"
-                    className="w-full h-full object-contain p-4"
+                    className="w-full h-full object-cover p-4"
+                    width={320}
+                    height={320}
                     data-testid="canvas-preview"
                   />
                 </div>

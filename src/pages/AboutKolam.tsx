@@ -3,10 +3,10 @@ import { HeritageBackground } from "../components/HeritageBackground";
 import { SectionHeader } from "../components/SectionHeader";
 import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
 import { Circle, Square, Star, Flower2, Hexagon, Triangle } from "lucide-react";
-import kolam1 from "../assets/generated_images/kolam_gallery_1.svg";
-import kolam2 from "../assets/generated_images/kolam_gallery_2.svg";
-import kolam3 from "../assets/generated_images/kolam_gallery_3.svg";
-import kolam4 from "../assets/generated_images/kolam_gallery_4.svg";
+import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
+import kolam2 from "../assets/generated_images/kolam_gallery_2.png";
+import kolam3 from "../assets/generated_images/kolam_gallery_3.png";
+import kolam4 from "../assets/generated_images/kolam_gallery_4.png";
 
 export default function AboutKolam() {
   const kolamTypes = [
@@ -82,12 +82,16 @@ export default function AboutKolam() {
                 <img
                   src={kolam1}
                   alt="Traditional Kolam"
-                  className="rounded-lg shadow-lg border-2 border-kolam-gold"
+                  className="rounded-lg shadow-lg border-2 border-kolam-gold object-cover"
+                  width={320}
+                  height={320}
                 />
                 <img
                   src={kolam2}
                   alt="Heritage Kolam"
-                  className="rounded-lg shadow-lg border-2 border-kolam-gold mt-8"
+                  className="rounded-lg shadow-lg border-2 border-kolam-gold mt-8 object-cover"
+                  width={320}
+                  height={320}
                 />
               </div>
             </div>
@@ -127,12 +131,16 @@ export default function AboutKolam() {
                 <img
                   src={kolam3}
                   alt="Symbolic Kolam"
-                  className="rounded-lg shadow-lg border-2 border-kolam-gold"
+                  className="rounded-lg shadow-lg border-2 border-kolam-gold object-cover"
+                  width={320}
+                  height={320}
                 />
                 <img
                   src={kolam4}
                   alt="Cultural Kolam"
-                  className="rounded-lg shadow-lg border-2 border-kolam-gold mt-8"
+                  className="rounded-lg shadow-lg border-2 border-kolam-gold mt-8 object-cover"
+                  width={320}
+                  height={320}
                 />
               </div>
               <div className="order-1 md:order-2">

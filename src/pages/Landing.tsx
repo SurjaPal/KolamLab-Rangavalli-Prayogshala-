@@ -4,10 +4,13 @@ import { HeritageBackground } from "../components/HeritageBackground";
 import { SectionHeader } from "../components/SectionHeader";
 import { Sparkles, Palette, BookOpen, Users, ArrowRight } from "lucide-react";
 
-import heroKolamImg from "../assets/generated_images/hero_kolam_banner.svg";
-import kolam1 from "../assets/generated_images/kolam_gallery_1.svg";
-import kolam2 from "../assets/generated_images/kolam_gallery_2.svg";
-import kolam3 from "../assets/generated_images/kolam_gallery_3.svg";
+// Import images from `src/assets` so Vite treats them as modules
+import heroKolamImg from "../assets/generated_images/hero_kolam_banner.png";
+import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
+import kolam2 from "../assets/generated_images/kolam_gallery_2.png";
+import kolam3 from "../assets/generated_images/kolam_gallery_3.png";
+
+// Images imported as modules from src/assets
 
 export default function Landing() {
   return (
@@ -19,7 +22,16 @@ export default function Landing() {
         <img
           src={heroKolamImg}
           alt="Traditional Kolam Pattern"
-          className="absolute inset-0 w-full h-full object-cover opacity-30"
+          className="absolute inset-0 w-full h-full object-cover opacity-30 z-20"
+          width={1600}
+          height={600}
+          onError={(e) => {
+            // eslint-disable-next-line no-console
+            console.error('Failed to load hero image', heroKolamImg, e);
+            const el = e.currentTarget as HTMLImageElement;
+            el.onerror = null;
+            el.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="300"><rect width="100%" height="100%" fill="%23f8f0ed"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="24" fill="%238c2f0c">Hero Kolam Banner (fallback)</text></svg>';
+          }}
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent z-10" />
@@ -82,10 +94,19 @@ export default function Landing() {
             <div>
               <img
                 src={kolam1}
-                               
                 alt="Traditional Kolam Design"
-                className="rounded-xl shadow-2xl border-4 border-kolam-gold"
+                className="rounded-xl shadow-2xl border-4 border-kolam-gold object-cover"
+                width={320}
+                height={320}
+                onError={(e) => {
+                  // eslint-disable-next-line no-console
+                  console.error('Failed to load kolam1', kolam1, e);
+                  const el = e.currentTarget as HTMLImageElement;
+                  el.onerror = null;
+                  el.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="%23f6f0e1"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="%237b1e1e">kolam1 (fallback)</text></svg>';
+                }}
               />
+              
             </div>
             <div className="space-y-6">
               <h3 className="font-playfair text-3xl font-semibold text-kolam-maroon">
@@ -126,8 +147,18 @@ export default function Landing() {
               <img
                 src={kolam2}
                 alt="Cultural Kolam Pattern"
-                className="rounded-xl shadow-2xl border-4 border-kolam-gold"
+                className="rounded-xl shadow-2xl border-4 border-kolam-gold object-cover"
+                width={320}
+                height={320}
+                onError={(e) => {
+                  // eslint-disable-next-line no-console
+                  console.error('Failed to load kolam2', kolam2, e);
+                  const el = e.currentTarget as HTMLImageElement;
+                  el.onerror = null;
+                  el.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200"><rect width="100%" height="100%" fill="%23f6f0e1"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-size="18" fill="%237b1e1e">kolam2 (fallback)</text></svg>';
+                }}
               />
+              
             </div>
           </div>
 
@@ -136,7 +167,9 @@ export default function Landing() {
               <img
                 src={kolam3}
                 alt="Geometric Kolam Design"
-                className="rounded-xl shadow-2xl border-4 border-kolam-gold"
+                className="rounded-xl shadow-2xl border-4 border-kolam-gold object-cover"
+                width={320}
+                height={320}
               />
             </div>
             <div className="space-y-6">
