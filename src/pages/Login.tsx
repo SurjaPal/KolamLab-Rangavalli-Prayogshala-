@@ -38,7 +38,7 @@ export default function Login() {
       const token = await userCred.user.getIdToken();
       const API = import.meta.env.VITE_BACKEND_URL;
       // 3️⃣ Send token to Flask backend for verification
-      const res = await fetch(`${API}/signup`, {
+      const res = await fetch(`${API}/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken: token }),
