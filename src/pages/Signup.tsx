@@ -38,7 +38,7 @@ export default function Signup() {
 
     try {
       // Send data to Flask backend
-      const res = await fetch("https://backend-firebase-thay.onrender.com", {
+      const res = await fetch("https://backend-firebase-thay.onrender.com/signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -38,7 +38,7 @@ export default function Login() {
       const token = await userCred.user.getIdToken();
 
       // 3️⃣ Send token to Flask backend for verification
-      const res = await fetch("https://backend-firebase-thay.onrender.com", {
+      const res = await fetch("https://backend-firebase-thay.onrender.com/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ idToken: token }),
