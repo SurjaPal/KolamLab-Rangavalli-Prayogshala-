@@ -35,7 +35,7 @@ export function Slider({
         }}
       />
 
-      {/* Thumb is handled by browser; optionally add custom styling */}
+     
       <style>
         {`
           input[type="range"]::-webkit-slider-thumb {

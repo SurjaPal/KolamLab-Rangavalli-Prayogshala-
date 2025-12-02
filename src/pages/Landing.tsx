@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "../components/ui/button";
 import { HeritageBackground } from "../components/HeritageBackground";
 import { SectionHeader } from "../components/SectionHeader";
-import { Sparkles, Palette, BookOpen, Users, ArrowRight } from "lucide-react";
+import { Palette, BookOpen, Users, ArrowRight, Diamond } from "lucide-react";
 import { AnimateOnScroll } from "../components/AnimateOnScroll";
 
 // Images
@@ -38,20 +38,20 @@ export default function Landing() {
           {/* 🎉 TYPEWRITER TITLE */}
           <AnimateOnScroll y={20}>
             <h1 className="typewriter font-playfair text-5xl md:text-7xl font-bold text-kolam-maroon mb-6 leading-tight">
-              KolamCraft
+              KolamLab
             </h1>
           </AnimateOnScroll>
 
           {/* Subtitle */}
           <AnimateOnScroll x={-60} delay={0.2}>
-            <p className="font-playfair text-2xl md:text-3xl text-kolam-sand mb-4 italic">
+            <p className="font-playfair text-3xl md:text-3xl text-kolam-sand mb-4 italic">
               Traditional Kolam Generator
             </p>
           </AnimateOnScroll>
 
           {/* Description */}
           <AnimateOnScroll y={30} delay={0.3}>
-            <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 max-w-2xl mx-auto">
+            <p className="text-lg md:text-xl text-foreground/80 leading-relaxed mb-8 max-w-2xl mx-auto ">
               Celebrate South Indian heritage through the timeless art of Kolam.
               Create, explore, and preserve this sacred geometric tradition.
             </p>
@@ -65,7 +65,7 @@ export default function Landing() {
                   size="lg"
                   className="bg-kolam-maroon hover:bg-kolam-maroon/90 text-kolam-ivory px-8 py-6 text-lg shadow-lg"
                 >
-                  <Sparkles className="w-5 h-5 mr-2" />
+                  <Diamond className="w-6 h-6" />
                   Create Kolam
                 </Button>
               </Link>
