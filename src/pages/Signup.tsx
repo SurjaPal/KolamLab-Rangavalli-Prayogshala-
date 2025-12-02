@@ -35,10 +35,12 @@ export default function Signup() {
       });
       return;
     }
+const API = import.meta.env.VITE_BACKEND_URL;
+
 
     try {
       // Send data to Flask backend
-      const res = await fetch("https://backend-firebase-thay.onrender.com/signup", {
+      const res = await fetch(`${API}/signup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
