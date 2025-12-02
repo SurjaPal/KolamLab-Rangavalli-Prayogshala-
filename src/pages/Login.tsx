@@ -37,12 +37,14 @@ export default function Login() {
       // 2️⃣ Get Firebase ID Token
       const token = await userCred.user.getIdToken();
       const API = import.meta.env.VITE_BACKEND_URL;
+      console.log("BACKEND:", import.meta.env.VITE_BACKEND_URL);
+
       // 3️⃣ Send token to Flask backend for verification
-      const res = await fetch(`${API}/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: token }),
-      });
+    const res = await fetch(`${API}/login`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ idToken: token }),
+});
 
       const data = await res.json();
 
