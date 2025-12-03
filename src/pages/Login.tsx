@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState,useEffect,useRef } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
@@ -7,13 +7,23 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../co
 import { HeritageBackground } from "../components/HeritageBackground";
 import { useToast } from "../hooks/use-toast";
 import { Flower2 } from "lucide-react";
+import  MUSIC from "../../src/assets/generated_images/login.mp3"
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+const audioRef = useRef(null);
 
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (audio) {
+      audio.muted = false;
+      audio.play().catch(() => {});
+    }
+  }, []);
+  
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -38,7 +48,9 @@ export default function Login() {
   };
 
   return (
-    <HeritageBackground className="min-h-screen flex items-center justify-center py-12 px-4">
+    <>
+    <audio ref={audioRef} src={MUSIC} loop ></audio>
+     <HeritageBackground className="min-h-screen flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link href="/">
@@ -125,6 +137,7 @@ export default function Login() {
           </Link>
         </div>
       </div>
-    </HeritageBackground>
+    </HeritageBackground></>
+   
   );
 }

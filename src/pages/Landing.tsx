@@ -1,9 +1,10 @@
 import { Link } from "wouter";
+import { useEffect,useRef } from "react";
 import { Button } from "../components/ui/button";
 import { HeritageBackground } from "../components/HeritageBackground";
 import { SectionHeader } from "../components/SectionHeader";
 import { Sparkles, Palette, BookOpen, Users, ArrowRight } from "lucide-react";
-
+import  MUSIC from  "../../src/assets/generated_images/solar-system-space-journey-153272.mp3"
 // Import images from `src/assets` so Vite treats them as modules
 import heroKolamImg from "../assets/generated_images/hero_kolam_banner.png";
 import kolam1 from "../assets/generated_images/kolam_gallery_1.png";
@@ -13,12 +14,22 @@ import kolam3 from "../assets/generated_images/kolam_gallery_3.png";
 // Images imported as modules from src/assets
 
 export default function Landing() {
+  const audioRef = useRef(null);
+
+   useEffect(() => {
+      const audio = audioRef.current;
+      if (audio) {
+        audio.muted = false;
+        audio.play().catch(() => {});
+      }
+    }, []);
   return (
+    <>
+    <audio ref={audioRef} src={MUSIC} loop ></audio>
     <HeritageBackground>
       {/* HERO SECTION */}
       <section className="relative min-h-[600px] md:min-h-[700px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-kolam-maroon/20 via-transparent to-background z-0" />
-
         <img
           src={heroKolamImg}
           alt="Traditional Kolam Pattern"
@@ -269,5 +280,6 @@ export default function Landing() {
         </div>
       </section>
     </HeritageBackground>
+    </>
   );
 }
