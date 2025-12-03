@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "../components/ui/button";
-import { Menu, X, Flower2 } from "lucide-react";
+import { Menu, X, } from "lucide-react";
 
 interface NavbarProps {
   isAuthenticated: boolean;
@@ -29,9 +29,9 @@ export function Navbar({ isAuthenticated, onLogout }: NavbarProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href={isAuthenticated ? "/dashboard" : "/"} data-testid="link-home" className="flex items-center gap-2 hover-elevate active-elevate-2 px-3 py-2 rounded-md transition-all">
-            <Flower2 className="w-7 h-7 text-kolam-maroon" />
+            
             <span className="font-playfair text-xl font-bold text-kolam-maroon">
-              KolamCraft
+              KolamLab
             </span>
           </Link>
 

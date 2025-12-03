@@ -6,7 +6,7 @@ import { Label } from "../components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { HeritageBackground } from "../components/HeritageBackground";
 import { useToast } from "../hooks/use-toast";
-import { Flower2 } from "lucide-react";
+import {  Diamond } from "lucide-react";
 
 export default function Signup() {
   const [name, setName] = useState("");
@@ -15,9 +15,9 @@ export default function Signup() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const handleSignup = (e: React.FormEvent) => {
+  const handleSignup = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!name || !email || !password) {
       toast({
         title: "Missing Information",
@@ -35,16 +35,48 @@ export default function Signup() {
       });
       return;
     }
+const API = import.meta.env.VITE_BACKEND_URL;
 
-    const user = { email, name };
-    localStorage.setItem("kolamcraft_user", JSON.stringify(user));
-    
-    toast({
-      title: "Welcome to KolamCraft!",
-      description: "Your account has been created successfully.",
-    });
-    
-    setLocation("/dashboard");
+
+    try {
+      // Send data to Flask backend
+     const res = await fetch(`${API}/signup`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ email, password, name }),
+});
+
+
+      const data = await res.json();
+
+      if (res.ok) {
+        // Store user locally (optional)
+        localStorage.setItem(
+          "kolamcraft_user",
+          JSON.stringify({ email, name, uid: data.uid })
+        );
+
+        toast({
+          title: "Account Created!",
+          description: "Welcome to KolamCraft.",
+        });
+
+        setLocation("/login");
+      } else {
+        toast({
+          title: "Signup Failed",
+          description: data.error || "Could not create account.",
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "Server Error",
+        description: "Unable to connect to backend.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -53,7 +85,7 @@ export default function Signup() {
         <div className="text-center mb-8">
           <Link href="/">
             <a className="inline-flex items-center gap-2 mb-4 hover-elevate active-elevate-2 px-4 py-2 rounded-md">
-              <Flower2 className="w-10 h-10 text-kolam-maroon" />
+              <Diamond className="w-6 h-6 text-kolam-maroon" />
               <span className="font-playfair text-3xl font-bold text-kolam-maroon">
                 KolamCraft
               </span>
@@ -85,8 +117,6 @@ export default function Signup() {
                   placeholder="Your full name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="border-kolam-gold/50 focus:border-kolam-maroon"
-                  data-testid="input-name"
                 />
               </div>
 
@@ -100,11 +130,9 @@ export default function Signup() {
                   placeholder="your.email@example.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="border-kolam-gold/50 focus:border-kolam-maroon"
-                  data-testid="input-email"
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-foreground/80">
                   Password
@@ -115,15 +143,12 @@ export default function Signup() {
                   placeholder="Create a strong password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="border-kolam-gold/50 focus:border-kolam-maroon"
-                  data-testid="input-password"
                 />
               </div>
 
               <Button
                 type="submit"
                 className="w-full bg-kolam-maroon hover:bg-kolam-maroon/90 text-kolam-ivory"
-                data-testid="button-submit-signup"
               >
                 Create Account
               </Button>
@@ -133,7 +158,7 @@ export default function Signup() {
               <p className="text-sm text-muted-foreground">
                 Already have an account?{" "}
                 <Link href="/login">
-                  <a className="text-kolam-maroon hover:text-kolam-maroon/80 font-medium" data-testid="link-login">
+                  <a className="text-kolam-maroon hover:text-kolam-maroon/80 font-medium">
                     Login here
                   </a>
                 </Link>
@@ -144,8 +169,11 @@ export default function Signup() {
 
         <div className="mt-6 text-center">
           <Link href="/">
-            <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-back-home">
-              ← Back to Home
+            <a className="text-sm text-muted-foreground hover:text-foreground">
+                <CardTitle className="font-playfair text-4xl text-kolam-blue">
+               ← Back to Home
+            </CardTitle>
+             
             </a>
           </Link>
         </div>

@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "../components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { HeritageBackground } from "../components/HeritageBackground";
-import { LogIn, UserPlus, Sparkles } from "lucide-react";
+import { LogIn, UserPlus, } from "lucide-react";
 
 export default function CreateKolamPublic() {
   return (
@@ -10,7 +10,8 @@ export default function CreateKolamPublic() {
       <Card className="max-w-2xl w-full border-2 border-kolam-gold/50 shadow-2xl">
         <CardHeader className="text-center space-y-4">
           <div className="w-20 h-20 rounded-full bg-gradient-to-br from-kolam-maroon to-kolam-sand flex items-center justify-center mx-auto">
-            <Sparkles className="w-10 h-10 text-kolam-ivory" />
+            <span className="text-lg text-pink-500">❃</span>
+
           </div>
           <CardTitle className="font-playfair text-4xl text-kolam-maroon">
             Create Beautiful Kolam
@@ -26,23 +27,23 @@ export default function CreateKolamPublic() {
             </h3>
             <ul className="space-y-2 text-foreground/80">
               <li className="flex items-start gap-2">
-                <span className="text-kolam-maroon mt-1">✦</span>
+                <span className="text-kolam-maroon mt-1">✺</span>
                 <span>Access to AI-powered Kolam generation tools</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-kolam-maroon mt-1">✦</span>
+                <span className="text-kolam-maroon mt-1">✺</span>
                 <span>Grid-based design system with symmetry options</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-kolam-maroon mt-1">✦</span>
+                <span className="text-kolam-maroon mt-1">✺</span>
                 <span>Professional color editing and export features</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-kolam-maroon mt-1">✦</span>
+                <span className="text-kolam-maroon mt-1">✺</span>
                 <span>Save and share your beautiful creations</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="text-kolam-maroon mt-1">✦</span>
+                <span className="text-kolam-maroon mt-1">✺</span>
                 <span>Explore a gallery of inspiring designs</span>
               </li>
             </ul>

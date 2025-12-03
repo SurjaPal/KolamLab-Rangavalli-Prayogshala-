@@ -1,4 +1,4 @@
-import { Flower2, Github, Twitter, Instagram, Mail } from "lucide-react";
+import { Github, Twitter, Instagram, Mail } from "lucide-react";
 import { Link } from "wouter";
 
 export function Footer() {
@@ -10,7 +10,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
           <div>
             <div className="flex items-center gap-2 mb-4">
-              <Flower2 className="w-8 h-8 text-kolam-gold" />
+              
               <span className="font-playfair text-2xl font-bold">KolamCraft</span>
             </div>
             <p className="text-kolam-ivory/80 text-sm leading-relaxed">

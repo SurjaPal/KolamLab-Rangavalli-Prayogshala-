@@ -33,3 +33,20 @@
 }
 
 /* Keep other custom styles in backup file: src/index.css.bak */
+/* TYPEWRITER EFFECT */
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  display: inline-block;
+  border-right: 3px solid #7b1e1e;
+  animation: typing 6s steps(30), blink 0.75s step-end infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}

@@ -6,8 +6,16 @@ import { Label } from "../components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../components/ui/card";
 import { HeritageBackground } from "../components/HeritageBackground";
 import { useToast } from "../hooks/use-toast";
+<<<<<<< HEAD
 import { Flower2 } from "lucide-react";
 import  MUSIC from "../../src/assets/generated_images/login.mp3"
+=======
+import { Diamond } from "lucide-react";
+
+// Firebase Auth
+import { auth } from "../firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
+>>>>>>> 1145480aed029672791ed35267836ad1512836a4
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -16,6 +24,7 @@ export default function Login() {
   const { toast } = useToast();
 const audioRef = useRef(null);
 
+<<<<<<< HEAD
   useEffect(() => {
     const audio = audioRef.current;
     if (audio) {
@@ -25,8 +34,11 @@ const audioRef = useRef(null);
   }, []);
   
   const handleLogin = (e: React.FormEvent) => {
+=======
+  const handleLogin = async (e: React.FormEvent) => {
+>>>>>>> 1145480aed029672791ed35267836ad1512836a4
     e.preventDefault();
-    
+
     if (!email || !password) {
       toast({
         title: "Missing Information",
@@ -36,15 +48,61 @@ const audioRef = useRef(null);
       return;
     }
 
-    const user = { email, name: email.split("@")[0] };
-    localStorage.setItem("kolamcraft_user", JSON.stringify(user));
-    
-    toast({
-      title: "Welcome Back!",
-      description: "You have successfully logged in.",
-    });
-    
-    setLocation("/dashboard");
+    try {
+      // 1️⃣ Login with Firebase
+      const userCred = await signInWithEmailAndPassword(auth, email, password);
+
+      // 2️⃣ Get Firebase ID Token
+      const token = await userCred.user.getIdToken();
+      const API = import.meta.env.VITE_BACKEND_URL;
+      console.log("BACKEND:", import.meta.env.VITE_BACKEND_URL);
+
+      // 3️⃣ Send token to Flask backend for verification
+    const res = await fetch(`${API}/login`, {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ idToken: token }),
+});
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        toast({
+          title: "Login Failed",
+          description: data.error || "Invalid credentials.",
+          variant: "destructive",
+        });
+        return;
+      }
+
+      // 4️⃣ Save user locally
+      localStorage.setItem(
+        "kolamcraft_user",
+        JSON.stringify({
+          email,
+          uid: data.uid,
+          name: email.split("@")[0], // simple username
+        })
+      );
+
+      toast({
+        title: "Welcome Back!",
+        description: "You have successfully logged in.",
+      });
+
+      setLocation("/dashboard");
+    } catch (error: any) {
+      console.error(error);
+
+      toast({
+        title: "Authentication Error",
+        description:
+          error.message.includes("auth")
+            ? "Email or password is incorrect."
+            : "Unable to connect to authentication server.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -55,7 +113,9 @@ const audioRef = useRef(null);
         <div className="text-center mb-8">
           <Link href="/">
             <a className="inline-flex items-center gap-2 mb-4 hover-elevate active-elevate-2 px-4 py-2 rounded-md">
-              <Flower2 className="w-10 h-10 text-kolam-maroon" />
+              
+              <Diamond className="w-6 h-6 text-kolam-maroon" />
+              
               <span className="font-playfair text-3xl font-bold text-kolam-maroon">
                 KolamCraft
               </span>
@@ -88,10 +148,9 @@ const audioRef = useRef(null);
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="border-kolam-gold/50 focus:border-kolam-maroon"
-                  data-testid="input-email"
                 />
               </div>
-              
+
               <div className="space-y-2">
                 <Label htmlFor="password" className="text-foreground/80">
                   Password
@@ -103,14 +162,12 @@ const audioRef = useRef(null);
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="border-kolam-gold/50 focus:border-kolam-maroon"
-                  data-testid="input-password"
                 />
               </div>
 
               <Button
                 type="submit"
                 className="w-full bg-kolam-maroon hover:bg-kolam-maroon/90 text-kolam-ivory"
-                data-testid="button-submit-login"
               >
                 Login
               </Button>
@@ -120,7 +177,7 @@ const audioRef = useRef(null);
               <p className="text-sm text-muted-foreground">
                 Don't have an account?{" "}
                 <Link href="/signup">
-                  <a className="text-kolam-maroon hover:text-kolam-maroon/80 font-medium" data-testid="link-signup">
+                  <a className="text-kolam-maroon hover:text-kolam-maroon/80 font-medium">
                     Create one here
                   </a>
                 </Link>
@@ -131,8 +188,10 @@ const audioRef = useRef(null);
 
         <div className="mt-6 text-center">
           <Link href="/">
-            <a className="text-sm text-muted-foreground hover:text-foreground" data-testid="link-back-home">
-              ← Back to Home
+            <a className="text-sm text-muted-foreground hover:text-foreground">
+              <CardTitle className="font-playfair text-4xl text-kolam-blue">
+               ← Back to Home
+            </CardTitle>
             </a>
           </Link>
         </div>
